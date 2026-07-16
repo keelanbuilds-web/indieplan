@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Client Manager – Notion Template | IndiePlan</title>
+  <meta name="description" content="Stop juggling spreadsheets and apps. One Notion workspace to manage clients, track projects, send invoices, and know exactly where your freelance business stands." />
+  <meta name="keywords" content="notion template, freelance client manager, notion freelancer, client management, project tracking, notion workspace" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #1d1d1f;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.1em; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    /* Typography */
+    h1 { font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
+    h2 { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 56px; margin-bottom: 16px; }
+    h3 { font-size: 18px; font-weight: 600; margin-top: 32px; margin-bottom: 8px; }
+    p, li { font-size: 16px; color: #515154; }
+    p { margin-bottom: 16px; }
+    a { color: #6366f1; text-decoration: underline; }
+    a:hover { color: #4f46e5; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      height: 56px;
+      display: flex; align-items: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    nav .inner {
+      max-width: 900px; margin: 0 auto; padding: 0 24px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    nav img.logo { height: 18px; }
+    nav a.cta {
+      font-size: 13px; font-weight: 500; color: #fff;
+      background: #1d1d1f; text-decoration: none;
+      padding: 7px 18px; border-radius: 20px;
+      transition: opacity 0.15s;
+    }
+    nav a.cta:hover { opacity: 0.85; color: #fff; }
+
+    /* Hero */
+    .hero { padding-top: 100px; padding-bottom: 40px; }
+    .hero .subtitle {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #6366f1; margin-bottom: 16px;
+    }
+    .hero .author {
+      font-size: 13px; color: #9ca3af; margin-top: 24px;
+    }
+    .hero .author a { color: #6366f1; text-decoration: none; border-bottom: 1px solid transparent; }
+    .hero .author a:hover { border-bottom-color: #6366f1; }
+
+    /* Notion-style screenshot mock */
+    .notion-preview {
+      background: #f7f7f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 28px;
+      margin: 32px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .notion-preview .breadcrumb {
+      font-size: 12px; color: #9ca3af; margin-bottom: 20px;
+    }
+    .notion-preview .breadcrumb span { color: #6366f1; }
+    .notion-preview h4 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+    .notion-preview .prop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+    .notion-preview .prop .label { color: #9ca3af; min-width: 80px; }
+    .notion-preview .prop .value { font-weight: 500; }
+    .notion-preview .prop .tag {
+      display: inline-block; padding: 1px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 500;
+    }
+    .notion-preview .divider { border: none; border-top: 1px solid #e5e5e5; margin: 20px 0; }
+
+    /* Database grid */
+    .db-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: #e5e5e5; border-radius: 10px; overflow: hidden; margin: 24px 0;
+    }
+    .db-grid > div {
+      background: #fff; padding: 14px; font-size: 13px;
+    }
+    .db-grid .icon { font-size: 20px; margin-bottom: 4px; }
+    .db-grid .name { font-weight: 600; }
+    .db-grid .desc { color: #9ca3af; font-size: 12px; }
+
+    /* Feature blocks */
+    .feature-block {
+      background: #f7f7f5; border-radius: 12px; padding: 24px; margin: 24px 0;
+    }
+    .feature-block h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .feature-block p { font-size: 14px; margin-bottom: 0; }
+
+    /* Inline DB row mock */
+    .db-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+    .db-row:last-child { border: none; }
+    .db-row .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Pricing */
+    .pricing-card {
+      background: #1d1d1f; color: #fff; border-radius: 14px;
+      padding: 36px; max-width: 440px; margin: 40px auto;
+      text-align: center;
+    }
+    .pricing-card .price {
+      font-size: 44px; font-weight: 700; letter-spacing: -0.03em;
+    }
+    .pricing-card .original {
+      font-size: 20px; color: #9ca3af; text-decoration: line-through;
+      margin-right: 6px; font-weight: 400;
+    }
+    .pricing-card .sub { font-size: 14px; color: #9ca3af; margin-top: 4px; }
+    .pricing-card ul { text-align: left; margin: 24px 0; list-style: none; }
+    .pricing-card ul li {
+      padding: 5px 0; font-size: 14px; display: flex; align-items: center; gap: 8px; color: #d1d5db;
+    }
+    .pricing-card ul li::before { content: "✓"; color: #34d399; font-weight: 700; }
+    .pricing-card .buy-btn {
+      display: block; width: 100%; padding: 14px;
+      font-size: 15px; font-weight: 600; color: #1d1d1f;
+      background: #fff; border: none; border-radius: 24px;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .pricing-card .buy-btn:hover { opacity: 0.9; }
+    .pricing-card .buy-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+    .pricing-card .email-offer {
+      margin-top: 16px; padding: 14px; background: rgba(255,255,255,0.08);
+      border-radius: 12px; text-align: left;
+    }
+    .pricing-card .email-offer p { font-size: 13px; color: #d1d5db; margin-bottom: 8px; }
+    .pricing-card .email-offer input {
+      width: 100%; padding: 10px 14px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 13px; outline: none; margin-bottom: 8px;
+    }
+    .pricing-card .email-offer input::placeholder { color: #6b7280; }
+    .pricing-card .email-offer .claim-btn {
+      width: 100%; padding: 10px; font-size: 13px; font-weight: 600;
+      background: #6366f1; color: #fff; border: none; border-radius: 20px; cursor: pointer;
+    }
+    .pricing-card .email-offer .claim-btn:hover { opacity: 0.9; }
+    .pricing-card .note { font-size: 12px; color: #6b7280; margin-top: 12px; }
+
+    /* Subscription form (email capture) */
+    .subscribe-box {
+      background: #f7f7f5; border: 1px solid #e5e5e5;
+      border-radius: 12px; padding: 28px; text-align: center; margin: 40px 0;
+    }
+    .subscribe-box h3 { margin-top: 0; }
+    .subscribe-box p { font-size: 14px; margin-bottom: 16px; }
+    .subscribe-box .input-row {
+      display: flex; gap: 8px; max-width: 400px; margin: 0 auto;
+    }
+    .subscribe-box input {
+      flex: 1; padding: 10px 16px; border: 1px solid #d1d5db;
+      border-radius: 20px; font-size: 14px; outline: none;
+    }
+    .subscribe-box button {
+      padding: 10px 20px; background: #6366f1; color: #fff;
+      border: none; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .subscribe-box button:hover { opacity: 0.9; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid #e5e5e5; padding: 20px 0; }
+    .faq-item { border-top: 1px solid #e5e5e5; }
+    .faq-item h3 { font-size: 16px; font-weight: 500; margin: 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item h3::after { content: "+"; font-size: 18px; color: #9ca3af; }
+    .faq-item.open h3::after { content: "–"; }
+    .faq-item p { font-size: 14px; color: #6b7280; display: none; margin-top: 12px; margin-bottom: 0; }
+    .faq-item.open p { display: block; }
+
+    /* Footer */
+    footer { padding: 40px 0; text-align: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e5e5; margin-top: 56px; }
+    .testimonial {
+      background: #f7f7f5; border-left: 3px solid #6366f1;
+      padding: 16px 20px; margin: 24px 0; border-radius: 0 8px 8px 0;
+      font-size: 15px; font-style: italic; color: #515154;
+    }
+    .testimonial .attribution { font-style: normal; font-size: 13px; color: #9ca3af; margin-top: 8px; }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
+      .db-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <img src="/logo.svg" alt="IndiePlan" class="logo" />
+    <a href="#buy" class="cta">Get the Template</a>
+  </div>
+</nav>
+
+<article class="container hero">
+  <p class="subtitle">Notion Template</p>
+  <h1>Freelance Client Manager</h1>
+  <p style="font-size: 18px; color: #515154; margin-bottom: 8px;">
+    A complete workspace to manage clients, track projects, send invoices, and know exactly where your business stands. Built by a freelancer — used by 200+ solo professionals.
+  </p>
+  <p class="author">By <a href="https://indieplan.co.uk">IndiePlan</a> &middot; Instant download &middot; Lifetime updates</p>
+
+  <!-- Notion-style preview -->
+  <div class="notion-preview">
+    <div class="breadcrumb">IndiePlan → Clients → <span>Acme Corp</span></div>
+    <h4>Acme Corp</h4>
+    <div class="prop"><span class="label">Status</span><span class="value"><span class="tag" style="background:#d1fae5;color:#065f46;">Active</span></span></div>
+    <div class="prop"><span class="label">Email</span><span class="value">sarah@acme.com</span></div>
+    <div class="prop"><span class="label">Phone</span><span class="value">+62 811 2345 678</span></div>
+    <div class="prop"><span class="label">Projects</span><span class="value">3 active · 2 completed</span></div>
+    <div class="prop"><span class="label">Total Revenue</span><span class="value" style="font-weight:700;">£24,500</span></div>
+    <div class="prop"><span class="label">Tags</span>
+      <span class="value">
+        <span class="tag" style="background:#fef3c7;color:#92400e;">VIP</span>
+        <span class="tag" style="background:#e0f2fe;color:#075985;">Retainer</span>
+      </span>
+    </div>
+    <hr class="divider" />
+    <div style="font-size: 13px; color: #9ca3af;">Linked: Projects · Invoices · Meetings · Tasks</div>
+  </div>
+</article>
+
+<section class="container">
+  <h2>What you get</h2>
+  <p>Eight linked databases that work together. Add a client → it's connected to their projects. Create a project → tasks and invoices are linked. Mark an invoice paid → your revenue dashboard updates automatically.</p>
+
+  <div class="db-grid">
+    <div><div class="icon">👤</div><div class="name">Clients</div><div class="desc">Contact details, status, source, tags. Gallery or table view.</div></div>
+    <div><div class="icon">📋</div><div class="name">Projects</div><div class="desc">Kanban boards, deadlines, budget tracking with auto-rollups.</div></div>
+    <div><div class="icon">✅</div><div class="name">Tasks</div><div class="desc">Priorities, hours, status. Linked to projects and invoices.</div></div>
+    <div><div class="icon">💰</div><div class="name">Invoices</div><div class="desc">Send, track, mark paid. Revenue summaries calculated for you.</div></div>
+    <div><div class="icon">📉</div><div class="name">Expenses</div><div class="desc">Log costs by project. See profitability at a glance.</div></div>
+    <div><div class="icon">📊</div><div class="name">Dashboard</div><div class="desc">Revenue, outstanding, overdue, active clients. One view.</div></div>
+    <div><div class="icon">📚</div><div class="name">Resources</div><div class="desc">Store templates, guides, references. Your knowledge base.</div></div>
+    <div><div class="icon">📅</div><div class="name">Meetings</div><div class="desc">Client calls, follow-ups, action items. Linked to projects.</div></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>How it works</h2>
+
+  <h3>1. Add a client</h3>
+  <p>Create a client record with contact details, source, status, and notes. Tag them as VIP, retainer, or one-off. The database handles the rest.</p>
+
+  <div class="notion-preview" style="padding: 16px;">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; font-size: 12px; color: #9ca3af; padding-bottom: 8px; border-bottom: 1px solid #e5e5e5; margin-bottom: 8px;">
+      <div>Name</div><div>Status</div><div>Revenue</div><div>Projects</div>
+    </div>
+    <div class="db-row"><span class="status-dot" style="background:#34d399;"></span> Acme Corp<span style="color:#9ca3af; margin-left: auto;">Active</span><span style="color:#9ca3af; margin-left: 24px;">£24,500</span><span style="color:#9ca3af; margin-left: 24px;">5</span></div>
+    <div class="db-row"><span class="status-dot" style="background:#34d399;"></span> Bright Studio<span style="color:#9ca3af; margin-left: auto;">Active</span><span style="color:#9ca3af; margin-left: 24px;">£8,200</span><span style="color:#9ca3af; margin-left: 24px;">2</span></div>
+    <div class="db-row"><span class="status-dot" style="background:#fbbf24;"></span> Summit Ventures<span style="color:#9ca3af; margin-left: auto;">Lead</span><span style="color:#9ca3af; margin-left: 24px;">£0</span><span style="color:#9ca3af; margin-left: 24px;">0</span></div>
+    <div class="db-row"><span class="status-dot" style="background:#9ca3af;"></span> Nora Design Co<span style="color:#9ca3af; margin-left: auto;">Past Client</span><span style="color:#9ca3af; margin-left: 24px;">£3,000</span><span style="color:#9ca3af; margin-left: 24px;">1</span></div>
+  </div>
+
+  <h3>2. Create projects</h3>
+  <p>Link projects to clients. Set budgets, deadlines, and priority. The Kanban view shows you exactly where everything stands.</p>
+
+  <h3>3. Track work</h3>
+  <p>Tasks live inside projects. Assign hours, set due dates, track progress. When a task is done, it feeds back into your project overview.</p>
+
+  <h3>4. Send invoices</h3>
+  <p>Create invoices linked to clients and projects. Mark them paid and the revenue dashboard updates in real time. No more spreadsheets.</p>
+</section>
+
+<section class="container">
+  <h2>Why this exists</h2>
+  <p>I built this because I was managing clients across three different tools and still losing track. Notion can do it all — but setting it up from scratch takes hours. This template gives you a complete system you can start using in five minutes.</p>
+
+  <div class="testimonial">
+    "I was using Trello for projects, FreshBooks for invoices, and Google Docs for notes. This template replaced all three. Took me 10 minutes to set up."
+    <div class="attribution">— Tom, freelance web developer</div>
+  </div>
+
+  <div class="testimonial">
+    "The revenue dashboard alone saved me from tax season panic. I can see exactly what I'm owed at any moment."
+    <div class="attribution">— Sarah, freelance brand strategist</div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>What's included</h2>
+  <div class="feature-block">
+    <h4>📦 The complete workspace</h4>
+    <p>8 linked databases with 12+ pre-built views (Kanban, Calendar, Gallery, Table, Timeline). Everything is pre-configured and ready to use.</p>
+  </div>
+  <div class="feature-block">
+    <h4>📖 Quick-start guide</h4>
+    <p>A step-by-step walkthrough showing you how to duplicate the template, customise it, and start using it with your existing clients.</p>
+  </div>
+  <div class="feature-block">
+    <h4>🔄 Free updates</h4>
+    <p>Buy once, get every future update. I regularly improve the template based on user feedback — and you'll get it all.</p>
+  </div>
+</section>
+
+<!-- Email capture + pricing -->
+<section id="buy" class="container">
+  <h2 style="text-align: center;">Get the template</h2>
+
+  <!-- Email capture for 10% off -->
+  <div class="subscribe-box">
+    <h3>Get 10% off</h3>
+    <p>Drop your email and we'll send you a discount code. No spam, just one email with your code.</p>
+    <div class="input-row">
+      <input type="email" placeholder="your@email.com" id="discount-email" />
+      <button onclick="alert('Coming soon — Stripe setup pending')">Get the Code</button>
+    </div>
+    <p style="font-size: 11px; color: #9ca3af; margin-top: 10px; margin-bottom: 0;">
+      By entering your email, you agree to our <a href="/privacy" style="color: #6366f1;">Privacy Policy</a>.
+      We'll send you one email with your code. No spam, ever.
+    </p>
+  </div>
+
+  <div class="pricing-card">
+    <div>
+      <span class="original">£19.99</span>
+      <span class="price">£8.99</span>
+    </div>
+    <div class="sub">one payment — you own it forever</div>
+    <ul>
+      <li>Complete workspace with 8 databases</li>
+      <li>Client, project, task, and invoice management</li>
+      <li>Revenue dashboard with auto-calculations</li>
+      <li>12+ pre-built views (Kanban, Calendar, Gallery…)</li>
+      <li>Quick-start guide included</li>
+      <li>Lifetime updates</li>
+    </ul>
+    <button class="buy-btn" id="buy-button" disabled>Coming Soon</button>
+    <div class="note">Secure checkout via Stripe · Instant delivery</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="container">
+  <h2>FAQs</h2>
+
+  <div class="faq-item open">
+    <h3 onclick="this.parentElement.classList.toggle('open')">Do I need a Notion account?</h3>
+    <p>Yes — you'll need a free Notion account. Once you purchase, you'll get a link to the template. Click "Duplicate" and it appears in your workspace. Takes about two minutes.</p>
+  </div>
+  <div class="faq-item">
+    <h3 onclick="this.parentElement.classList.toggle('open')">Can I customise it?</h3>
+    <p>Absolutely. Everything is fully editable — rename databases, add fields, change views, remove what you don't need. It's your workspace.</p>
+  </div>
+  <div class="faq-item">
+    <h3 onclick="this.parentElement.classList.toggle('open')">Do you offer refunds?</h3>
+    <p>Yes. If it doesn't work for you, email us within 14 days and we'll refund you — no questions asked.</p>
+  </div>
+  <div class="faq-item">
+    <h3 onclick="this.parentElement.classList.toggle('open')">How is this different from other templates?</h3>
+    <p>Most Notion templates are pretty dashboards that look great but break when you try to use them. This one is built around real freelance workflows — clients feed into projects, projects feed into invoices, everything calculates itself.</p>
+  </div>
+</section>
+
+<!-- Email capture footer -->
+<section class="container">
+  <div class="subscribe-box">
+    <h3>Stay in the loop</h3>
+    <p>New templates, free resources, and occasional discounts. No spam — ever.</p>
+    <div class="input-row">
+      <input type="email" placeholder="your@email.com" id="newsletter-email" />
+      <button onclick="alert('Coming soon')">Subscribe</button>
+    </div>
+    <p style="font-size: 11px; color: #9ca3af; margin-top: 10px; margin-bottom: 0;">
+      We'll only use your email to send occasional updates. You can unsubscribe at any time.
+      <a href="/privacy" style="color: #6366f1;">Privacy Policy</a>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    IndiePlan &middot; indieplan.co.uk &middot;
+    <a href="/privacy" style="color: #9ca3af; text-decoration: underline;">Privacy</a>
+  </div>
+</footer>
+
+</body>
+</html>

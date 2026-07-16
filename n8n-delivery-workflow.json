@@ -1,0 +1,34 @@
+{
+  "name": "IndiePlan — Delivery Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Stripe Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "indieplan-delivery",
+      "path": "stripe-indieplan",
+      "options": {}
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "fromEmail": "sales@getsitetolead.com",
+        "toEmail": "={{ $json.data.object.metadata.customer_email }}",
+        "subject": "Your IndiePlan Template is Ready!",
+        "html": "<h2>Thanks for your purchase!</h2><p>Here's your link to duplicate the Freelancer Client Manager Notion template:</p><p><a href='https://notion.so/...' style='display:inline-block;padding:12px 24px;background:#6366F1;color:#fff;text-decoration:none;border-radius:8px'>Duplicate Template</a></p><p>Or copy this link:<br/>{{ $json.data.object.metadata.template_url }}</p><p>Questions? Reply to this email.</p><p>— IndiePlan</p>"
+      },
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "credentials": {
+        "smtp": { "id": "1" }
+      }
+    }
+  ],
+  "connections": {
+    "Stripe Webhook": { "main": [[ { "node": "Send Email", "type": "main", "index": 0 } ]] }
+  }
+}
